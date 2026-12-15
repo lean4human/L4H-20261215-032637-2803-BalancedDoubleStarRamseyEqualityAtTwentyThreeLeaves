@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d67aa2551d463f1edc7045a2640f3fdfb6c90b7599551c8137b6787d728005b3",
-      "source": {
-        "revision": "5524b7beb2bca96aadd691f1f16e1dd5207454bc",
-        "path": "README.md",
-        "sha256": "5d95d538f39061a17f933eab03709ad317b0b5278db137ca263bf4f5576531c2",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, the case of twenty-three leaves per centre.",
-        "prior_credit": "Khamseh and Safareh posed the question and gave the lower bound from the order of the tree. The Trureturing construction supplies a colouring at that order which avoids the required copy in this case."
-      },
       "reading": {
         "en": {
           "statement": "Decide whether $R_2^3(D(23,23))=48$. Equivalently, does every edge-colouring of $K_{48}$ with three available colours contain a copy of $D(23,23)$ whose edges all avoid some one colour? Give a proof or a counterexample colouring.",
@@ -36,7 +23,44 @@
           "title": "每个中心有二十三片叶子的平衡双星的三色 Ramsey 等号",
           "value": "这一分支判定当完全图与每侧二十三叶的平衡双星有同样多的顶点时，是否已能保证存在避开一种颜色的双星副本。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "a=23 属于 11 至 27 中除去 15 的范围。n=47 时顶点不足，n=48 时每个副本恰好占满宿主。未使用某一色的合法染色自动可取该色为遗漏色。若见证一例 K₄₈ 的坏染色，则否证等号。",
+        "correspondence": {
+          "conclusion": "判定 R₂³(D(23,23))=48。等价的正向命题是对 K₄₈ 的每个三色边染色，都存在一个动态选定的遗漏颜色和一个双星副本，使中心边和 46 条叶边避开该色。否定由一个同时对所有遗漏颜色和所有放置都失败的染色给出。",
+          "correspondence": "README 第 5 行陈述等号与 48 阶全称染色性质，第 13 行给出树、染色、副本及阶数下界。Target 第 4–10 行建立该树，第 11–13 行按全称染色、存在颜色及双射、全称保边条件的顺序表达后一性质。保存的中英题面及假设保留相同公式、定义和量词。",
+          "definitions": "按定义 1.1，R₂³(G) 是任意三色边染色都含避色 G 副本的最小完全图阶数。每条边取三种可用颜色之一。副本是树的保边单射，树由两个相连的中心及分别接到各中心的 23 个不同叶顶点组成。全树的 47 条边共同遗漏一种颜色。https://arxiv.org/pdf/2612.18292v1#page=1",
+          "hypotheses": "固定三个可用颜色、每侧 23 叶以及比较阶数 2·23+2=48。染色无需用遍色集。比较的树和宿主各有 48 个顶点，因此保边单射自然是双射。",
+          "reviewer": "site-review-lFMgIeQdgSVAjUqg5rSM1k18__scsLhSXmt5rrOGYNU",
+          "scope": "登记覆盖 Problem 9.1 第二句的 a=23。第一句询问严格大于树阶数的最小 a。论文定理 1.3 的严格下界用于 a=10、15 或 a≥28。Problem 9.2 的极限和超额问题在下一页。Sun 的已受理请求供审核格式参照。本案的现有否证引用 Trureturing 在固定提交中的定理。https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh，《On (t−1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1，2026-12-11，第 9 节 Problem 9.1 第二句，印刷及 PDF 页码均为 7。按原 PDF 的文字转录，公式以 LaTeX 表示。“Decide whether $R_2^3(D(a,a)) = 2a + 2$ in the remaining balanced cases $2\\le a\\le 9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 这里审核第二个区间内的 a=23。https://arxiv.org/pdf/2612.18292v1#page=7"
+        },
+        "dependencies": "Target 只导入 Mathlib，使用 Bool、Fin、和类型、Equiv、SimpleGraph.TopEdgeLabeling、labelGraph、图补及邻接。等价证明使用定义 1.1 和树阶数下界。否证另外使用 Trureturing 的固定上游声明及其六叶基表证书。",
+        "domains": "树顶点域为两个中心与两份各含 23 个元素的互不相交的叶集。宿主域是 Fin 48，边为不同顶点构成的无序对。色集 Fin 3 与纸面 {1,2,3} 由 i↦i+1 对应。",
+        "evidence": {
+          "audit_sha256": "c7501aed1fa7913ebb33333d9499dc5349dc715060d0e095931691651a50a390",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e956e00167270da393431d07bd256ef16fbfd924e274d2c1910175b4025e8442"
+        },
+        "nonvacuity": "常值边染色存在，树顶点与宿主顶点之间存在双射，原树有 47 条实际需要检验的边。常值染色用另一种颜色作遗漏色即可取得副本。已引放大构造给出坏染色，故全称命题具有实质约束。",
+        "preparer": "site-publication-5524b7beb2bca96aadd691f1f16e1dd5207454bc",
+        "reviewer": "site-review-lFMgIeQdgSVAjUqg5rSM1k18__scsLhSXmt5rrOGYNU",
+        "source_sha256": "5d95d538f39061a17f933eab03709ad317b0b5278db137ca263bf4f5576531c2",
+        "target_digest": "d67aa2551d463f1edc7045a2640f3fdfb6c90b7599551c8137b6787d728005b3"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, the case of twenty-three leaves per centre.",
+        "path": "README.md",
+        "prior_credit": "Khamseh and Safareh posed the question and gave the lower bound from the order of the tree. The Trureturing construction supplies a colouring at that order which avoids the required copy in this case.",
+        "revision": "5524b7beb2bca96aadd691f1f16e1dd5207454bc",
+        "sha256": "5d95d538f39061a17f933eab03709ad317b0b5278db137ca263bf4f5576531c2"
+      },
+      "state": "ready",
+      "target_digest": "d67aa2551d463f1edc7045a2640f3fdfb6c90b7599551c8137b6787d728005b3"
     }
   }
 }
