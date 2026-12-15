@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032637-2803-BalancedDoubleStarRamseyEqualityAtTwentyThreeLeaves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d67aa2551d463f1edc7045a2640f3fdfb6c90b7599551c8137b6787d728005b3",
+      "source": {
+        "revision": "5524b7beb2bca96aadd691f1f16e1dd5207454bc",
+        "path": "README.md",
+        "sha256": "5d95d538f39061a17f933eab03709ad317b0b5278db137ca263bf4f5576531c2",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, the case of twenty-three leaves per centre.",
+        "prior_credit": "Khamseh and Safareh posed the question and gave the lower bound from the order of the tree. The Trureturing construction supplies a colouring at that order which avoids the required copy in this case."
+      },
+      "reading": {
+        "en": {
+          "statement": "Decide whether $R_2^3(D(23,23))=48$. Equivalently, does every edge-colouring of $K_{48}$ with three available colours contain a copy of $D(23,23)$ whose edges all avoid some one colour? Give a proof or a counterexample colouring.",
+          "title": "Three-colour Ramsey equality for the balanced double star with twenty-three leaves per centre",
+          "value": "This case decides whether the order of the balanced double star with twenty-three leaves at each centre already suffices to force a copy omitting a colour."
+        },
+        "zh": {
+          "statement": "判定 $R_2^3(D(23,23))=48$ 是否成立。等价地，任意用三种可用颜色对 $K_{48}$ 的边染色，是否都能找到一个 $D(23,23)$ 副本，使其所有边共同避开某一种颜色？请给出证明或反例染色。",
+          "title": "每个中心有二十三片叶子的平衡双星的三色 Ramsey 等号",
+          "value": "这一分支判定当完全图与每侧二十三叶的平衡双星有同样多的顶点时，是否已能保证存在避开一种颜色的双星副本。"
+        }
+      }
+    }
+  }
 }
